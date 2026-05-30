@@ -1,0 +1,435 @@
+/* Global styles */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  /* Soft background to let cards stand out */
+  background-color: #f7f9fc;
+  color: #333;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Flex container for sidebar and content */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #ffffff;
+  border-right: 1px solid #e1e5ee;
+  padding-top: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 1.2rem;
+  /* Red accent color for headings */
+  color: #bf2427;
+  text-align: left;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #555;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-item:hover {
+  background-color: #fcebea;
+}
+
+.nav-item.active {
+  background-color: #fcebea;
+  font-weight: 600;
+  color: #bf2427;
+}
+
+.nav-item i {
+  margin-right: 12px;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  margin-left: 220px;
+  padding: 30px 40px;
+}
+
+/* Cards */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.card table th,
+.card table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.card table th {
+  /* Slight red tint for table headers */
+  background-color: #fcebea;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 4px 0;
+  background-color: #bf2427;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background-color: #9e1b20;
+}
+
+.button[disabled], .button:disabled {
+  background-color: #ccc;
+  cursor: default;
+}
+
+/* Stats summary cards for dashboard */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  flex: 1;
+  min-width: 200px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.stat-card h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: #bf2427;
+}
+.stat-card p {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* Rewards catalog card grid */
+.rewards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.reward-card {
+  width: 250px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.reward-card i {
+  font-size: 2.5rem;
+  color: #bf2427;
+  margin-bottom: 10px;
+}
+.reward-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+.reward-card p {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 0.9rem;
+}
+.reward-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.reward-cost {
+  font-weight: bold;
+  color: #bf2427;
+}
+
+/* Responsive tweaks for stats and rewards cards */
+@media (max-width: 768px) {
+  .reward-card {
+    width: 100%;
+  }
+  .stat-card {
+    flex: none;
+    width: calc(50% - 10px);
+  }
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e1e5ee;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.logout {
+  cursor: pointer;
+  color: #bf2427;
+  font-weight: 600;
+}
+
+/* Header actions (notifications and logout) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Notification bell icon with badge */
+.notif-icon {
+  position: relative;
+  cursor: pointer;
+  color: #bf2427;
+  font-size: 1.2rem;
+}
+.notif-icon .badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: #e53935;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+
+/* Notification items */
+.notification-item {
+  background-color: #ffffff;
+  border: 1px solid #e1e5ee;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.notification-item.unread {
+  border-left-color: #bf2427;
+  background-color: #fcebea;
+}
+.notification-item.read {
+  opacity: 0.8;
+}
+
+/* Messages */
+.message {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.error {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+  }
+  .sidebar h2 {
+    display: none;
+  }
+  .nav-item span {
+    display: none;
+  }
+  .content {
+    margin-left: 60px;
+  }
+}
+
+/* Landing page */
+/* Landing page redesign */
+.landing {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* Hero section */
+.landing .hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #bf2427;
+}
+.landing .hero p {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+}
+.landing .cta-buttons .button {
+  margin: 0 10px;
+}
+
+/* Features section */
+.landing .features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+.landing .feature-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+.landing .feature-card i {
+  font-size: 2rem;
+  color: #bf2427;
+  margin-bottom: 8px;
+}
+.landing .feature-card h3 {
+  margin: 0 0 6px;
+}
+.landing .feature-card p {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Auth pages */
+.login-page, .signup-page {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Calendar styles */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.calendar .day-header {
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 0;
+  background-color: #fcebea;
+  border-radius: 4px;
+}
+.calendar-day {
+  min-height: 80px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  position: relative;
+  padding: 4px;
+  font-size: 0.9rem;
+}
+.calendar-day .date-number {
+  font-weight: 600;
+}
+.calendar-day .dot {
+  width: 6px;
+  height: 6px;
+  background-color: #e53935;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.calendar-day .tooltip {
+  display: none;
+  position: absolute;
+  top: 20px;
+  left: 0;
+  z-index: 5;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 0.8rem;
+  max-width: 200px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: pre-wrap;
+}
+.calendar-day:hover .tooltip {
+  display: block;
+}
